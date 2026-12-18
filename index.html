@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بستان سورة الحاقة (الآيات ١ - ١٠)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@600;700;900&family=Marhey:wght@500;700&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: radial-gradient(circle at top, #fff1f7 0%, #f3e8ff 52%, #e6fffa 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-marhey { font-family: 'Marhey', cursive; }
+        .font-quran { font-family: 'Amiri Quran', serif; line-height: 2.2; }
+
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            animation: floatPetal 16s infinite ease-in-out;
+            opacity: 0.65;
+        }
+
+        @keyframes floatPetal {
+            0% { transform: translateY(105vh) rotate(0deg) scale(0.85); }
+            50% { opacity: 0.95; }
+            100% { transform: translateY(-12vh) rotate(360deg) scale(1.15); opacity: 0; }
+        }
+
+        .gift-card {
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+        }
+
+        .gift-card:hover:not(.solved) {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 24px 38px -10px rgba(168, 85, 247, 0.42);
+        }
+
+        .gift-card:active:not(.solved) { transform: scale(0.96); }
+
+        .flower-float { animation: flowerFloat 3.2s infinite ease-in-out; }
+
+        @keyframes flowerFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.07); }
+        }
+
+        @keyframes softShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        .shake-soft { animation: softShake 0.38s ease-in-out; }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.82) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-pop { animation: modalPop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @media print {
+            body { background: #fff !important; }
+            body > :not(#printPortal) { display: none !important; }
+            #printPortal {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                padding: 16px;
+            }
+            #certificateSheet {
+                width: 100%;
+                max-width: 680px;
+                border: 8px double #ec4899 !important;
+                background: #fff5f8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <div class="relative z-10 container mx-auto px-4 py-6 max-w-6xl flex-grow flex flex-col justify-between">
+        <header class="text-center">
+            <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-5 py-2 rounded-full border-2 border-pink-200 shadow-sm mb-3 text-pink-700 font-bold text-sm">
+                <span>🌷</span>
+                <span>اختبار قرآني تفاعلي</span>
+                <span>🌷</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black font-marhey text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-purple-600 to-teal-600 mb-2">
+                بستان سورة الحاقة (الآيات ١ - ١٠)
+            </h1>
+            <p class="text-pink-800 font-bold text-base sm:text-lg">
+                افتحي صناديق الهدايا السبعة وأجيبي عن الأسئلة لتحصلي على شهادتكِ الجميلة ✨
+            </p>
+
+            <div class="mt-5 bg-white/90 backdrop-blur-md rounded-3xl p-4 shadow-md border-2 border-pink-200 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 bg-pink-50 px-4 py-2 rounded-2xl border-2 border-pink-200 w-full sm:w-auto justify-center">
+                    <span class="text-xl">👑</span>
+                    <input
+                        type="text"
+                        id="childNameInput"
+                        placeholder="اكتبي اسمكِ هنا يا بطلة..."
+                        oninput="updateChildName(this.value)"
+                        class="bg-transparent text-pink-900 placeholder-pink-400 font-bold text-sm focus:outline-none w-48 text-right"
+                    >
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 bg-amber-100 rounded-2xl flex items-center justify-center text-2xl border border-amber-200">⭐</div>
+                    <div class="text-right">
+                        <div class="text-xs text-slate-500 font-bold">الدرجة</div>
+                        <div class="text-xl font-black text-pink-600"><span id="scoreText">0</span> / 7</div>
+                    </div>
+                </div>
+
+                <div class="flex-1 min-w-[160px]">
+                    <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                        <span>الصناديق المفتوحة</span>
+                        <span id="progressLabel">0 / 7</span>
+                    </div>
+                    <div class="w-full bg-pink-100 rounded-full h-3.5 overflow-hidden border border-pink-200">
+                        <div id="progressBar" class="bg-gradient-to-r from-pink-400 via-purple-500 to-teal-400 h-full rounded-full transition-all duration-500 w-0"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleMute()" id="muteBtn" title="كتم أو تشغيل الصوت" class="bg-pink-100 hover:bg-pink-200 active:scale-95 text-pink-700 p-2.5 rounded-2xl font-bold text-xs transition border border-pink-200">
+                        <i id="muteIcon" class="fa-solid fa-volume-high text-sm"></i>
+                    </button>
+                    <button onclick="resetQuiz()" class="bg-purple-100 hover:bg-purple-200 active:scale-95 text-purple-700 px-3.5 py-2.5 rounded-2xl font-bold text-xs transition flex items-center gap-1.5 border border-purple-200">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>إعادة</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="my-7">
+            <div id="boxesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"></div>
+        </main>
+
+        <footer class="text-center py-4 text-pink-800 font-bold text-sm opacity-90">
+            🌸 بستان سورة الحاقة • حفظ مبارك وتوفيق دائم 🌸
+        </footer>
+    </div>
+
+    <div id="questionModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div id="questionModalCard" class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-pink-300 relative">
+            <div class="flex justify-between items-center mb-4">
+                <span id="modalBadge" class="bg-pink-100 text-pink-700 font-bold text-xs px-3.5 py-1.5 rounded-full border border-pink-200"></span>
+                <button onclick="closeQuestionModal()" title="إغلاق" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="bg-gradient-to-l from-pink-50 via-purple-50 to-teal-50 p-4 rounded-2xl border-2 border-purple-200 mb-4 text-center">
+                <p id="modalVerse" class="font-quran text-xl md:text-2xl text-purple-950 font-bold"></p>
+            </div>
+            <h2 id="modalQuestion" class="text-slate-800 font-extrabold text-base md:text-lg text-center mb-4 leading-snug"></h2>
+            <div id="modalOptions" class="space-y-2.5"></div>
+            <div id="modalFeedback" class="mt-4 hidden p-3.5 rounded-2xl text-center"></div>
+            <button id="modalCloseBtn" onclick="closeQuestionModal()" class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-black text-sm shadow-md hover:from-pink-600 hover:to-purple-700 transition hidden">
+                العودة إلى البستان 🌸
+            </button>
+        </div>
+    </div>
+
+    <div id="certificateModal" class="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div id="certificateCard" class="bg-white rounded-3xl max-w-lg w-full p-6 text-center shadow-2xl border-4 border-pink-300 transform scale-90 transition-transform duration-300 my-8">
+            <div id="certificateSheet" class="p-6 bg-gradient-to-b from-pink-50 via-purple-50 to-amber-50 rounded-2xl border-4 border-dashed border-pink-400 relative">
+                <div class="absolute top-3 right-3 text-2xl">🌸</div>
+                <div class="absolute top-3 left-3 text-2xl">🌷</div>
+                <div class="absolute bottom-3 right-3 text-2xl">🌻</div>
+                <div class="absolute bottom-3 left-3 text-2xl">🌺</div>
+
+                <div class="text-5xl mb-2 flower-float">👑</div>
+                <h2 class="text-2xl md:text-3xl font-black font-marhey text-purple-700 mb-1">شهادة تفوق وتقدير</h2>
+                <p class="text-pink-600 font-bold text-sm mb-3">تُمنح هذه الشهادة بكل حب وفخر إلى:</p>
+
+                <div class="bg-white px-5 py-2.5 rounded-2xl border-2 border-pink-300 inline-block mb-4 shadow-sm">
+                    <span id="certificateName" class="text-xl md:text-2xl font-black font-marhey text-pink-600">البطلة الصغيرة 💖</span>
+                </div>
+
+                <div class="bg-white/90 p-4 rounded-xl border border-pink-200 mb-4">
+                    <p class="text-slate-700 text-sm md:text-base font-bold leading-relaxed">
+                        لإتمام اختبار <span class="text-purple-700">سورة الحاقة (الآيات ١ - ١٠)</span> بنجاح وتألق 🌟
+                    </p>
+                </div>
+
+                <div class="flex justify-center items-center gap-4 my-3 bg-pink-100/80 p-3 rounded-xl border border-pink-200">
+                    <div>
+                        <span class="text-xs text-pink-700 block font-bold">الدرجة</span>
+                        <span id="certificateScore" class="text-2xl font-black text-amber-500">7 / 7 ⭐</span>
+                    </div>
+                    <div class="h-8 w-px bg-pink-300"></div>
+                    <div>
+                        <span class="text-xs text-pink-700 block font-bold">التقدير</span>
+                        <span class="text-lg font-black text-purple-700">ممتازة 🌺</span>
+                    </div>
+                </div>
+
+                <div class="mt-3 text-xs font-bold text-slate-600 bg-white/80 inline-block px-4 py-1.5 rounded-full border border-pink-200">
+                    📅 التاريخ: <span id="certificateDate" class="text-pink-700"></span>
+                </div>
+            </div>
+
+            <div class="mt-5 space-y-2.5">
+                <button onclick="printCertificate()" class="w-full py-3.5 px-6 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-base rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة الشهادة</span>
+                </button>
+                <button onclick="closeCertificateModal(); resetQuiz();" class="w-full py-3.5 px-6 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-black text-base rounded-2xl shadow-lg hover:from-pink-600 hover:to-purple-700 transition">
+                    لعب مرة أخرى 🌸
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="printPortal" class="hidden"></div>
+
+    <script>
+        const questionsData = [
+            { id: 1, badge: "صندوق ١ • الآيات ١ - ٣", title: "الوردة الجورية 🌸", gradient: "from-pink-400 to-rose-500", ribbon: "bg-amber-200", icon: "🌸", verse: "﴿الْحَاقَّةُ ۝ مَا الْحَاقَّةُ ۝ وَمَا أَدْرَاكَ مَا الْحَاقَّةُ﴾", question: "ما معنى «الْحَاقَّةُ» في بداية السورة؟", options: ["يوم القيامة", "نجم في السماء", "بحر واسع"], correct: 0, explanation: "الحاقة من أسماء يوم القيامة لأنها واقعة وحقٌّ لا شك فيه." },
+            { id: 2, badge: "صندوق ٢ • الآية ٤", title: "زهرة التوليب 🌷", gradient: "from-purple-400 to-indigo-500", ribbon: "bg-pink-200", icon: "🌷", verse: "﴿كَذَّبَتْ ثَمُودُ وَعَادٌ بِالْقَارِعَةِ﴾", question: "من هما القومان اللذان كذّبا بالقارعة؟", options: ["ثمود وعاد", "قوم نوح ولوط", "أصحاب الفيل"], correct: 0, explanation: "كذّب قوما ثمود وعاد بيوم القيامة فلم يصدّقا." },
+            { id: 3, badge: "صندوق ٣ • الآية ٥", title: "وردة الكركديه 🌺", gradient: "from-rose-400 to-pink-600", ribbon: "bg-yellow-200", icon: "🌺", verse: "﴿فَأَمَّا ثَمُودُ فَأُهْلِكُوا بِالطَّاغِيَةِ﴾", question: "بماذا أُهلك قوم ثمود؟", options: ["بالصيحة الشديدة", "بالغرق في الماء", "بالخسف في الأرض"], correct: 0, explanation: "أهلك الله ثمود بصيحة عظيمة شديدة جداً." },
+            { id: 4, badge: "صندوق ٤ • الآية ٦", title: "زهرة دوار الشمس 🌻", gradient: "from-amber-400 to-orange-500", ribbon: "bg-white", icon: "🌻", verse: "﴿وَأَمَّا عَادٌ فَأُهْلِكُوا بِرِيحٍ صَرْصَرٍ عَاتِيَةٍ﴾", question: "بماذا أُهلك قوم عاد؟", options: ["بريح شديدة باردة جداً", "بمطر خفيف", "بشمس دافئة"], correct: 0, explanation: "أرسل الله عليهم ريحاً صرصراً عاتية شديدة القوة والبرد." },
+            { id: 5, badge: "صندوق ٥ • الآية ٧", title: "زهرة الأقحوان 🌼", gradient: "from-teal-400 to-emerald-500", ribbon: "bg-pink-200", icon: "🌼", verse: "﴿سَخَّرَهَا عَلَيْهِمْ سَبْعَ لَيَالٍ وَثَمَانِيَةَ أَيَّامٍ حُسُومًا﴾", question: "كم استمرت الريح على قوم عاد؟", options: ["سبع ليالٍ وثمانية أيام", "ثلاثة أيام فقط", "ليلة واحدة"], correct: 0, explanation: "استمرت الريح متتابعة سبع ليالٍ وثمانية أيام." },
+            { id: 6, badge: "صندوق ٦ • الآية ٧", title: "باقة الربيع 💐", gradient: "from-sky-400 to-blue-500", ribbon: "bg-amber-200", icon: "💐", verse: "﴿فَتَرَى الْقَوْمَ فِيهَا صَرْعَىٰ كَأَنَّهُمْ أَعْجَازُ نَخْلٍ خَاوِيَةٍ﴾", question: "بماذا شُبّه القوم بعد هلاكهم؟", options: ["بجذوع النخل الفارغة", "بأزهار الربيع", "بالطيور المهاجرة"], correct: 0, explanation: "صاروا ملقين على الأرض مثل جذوع النخل الخاوية." },
+            { id: 7, badge: "صندوق ٧ • الآيات ٩ - ١٠", title: "الوردة الذهبية 👑", gradient: "from-fuchsia-400 to-purple-600", ribbon: "bg-amber-200", icon: "👑", verse: "﴿فَعَصَوْا رَسُولَ رَبِّهِمْ فَأَخَذَهُمْ أَخْذَةً رَّابِيَةً﴾", question: "لماذا نزل بهم العقاب؟", options: ["لأنهم عصوا رسول ربهم", "لأنهم تصدّقوا كثيراً", "لأنهم حفظوا القرآن"], correct: 0, explanation: "عصوا الرسل وكذّبوا الحق، فنحن نطيع الله ورسوله لنفوز." }
+        ];
+
+        const praisePhrases = ["أحسنتِ يا بطلة", "إجابة رائعة جداً", "ممتازة وبارك الله فيكِ", "ما شاء الله على حفظكِ"];
+        let solvedMap = {}, solvedTotal = 0, childName = "", isMuted = false;
+
+        function updateChildName(value) {
+            childName = value.trim();
+            document.getElementById("certificateName").textContent = childName ? `البطلة ${childName} 💖` : "البطلة الصغيرة 💖";
+        }
+
+        function setCertificateDate() {
+            const el = document.getElementById("certificateDate");
+            if (el) el.textContent = new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById("muteIcon").className = isMuted ? "fa-solid fa-volume-xmark text-sm text-rose-600" : "fa-solid fa-volume-high text-sm text-pink-700";
+        }
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = AudioContextClass ? new AudioContextClass() : null;
+
+        function playTone(kind) {
+            if (isMuted || !audioCtx) return;
+            try {
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const notes = kind === "open" ? [500, 780] : kind === "wrong" ? [260, 185] : kind === "win" ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = kind === "wrong" ? "triangle" : "sine";
+                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.15, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.28);
+                });
+            } catch (_) {}
+        }
+
+        function createFloatingBg() {
+            const bg = document.getElementById("floatingBg");
+            if (!bg) return;
+            const glyphs = ["🌸", "🌺", "🌷", "✨", "💖", "⭐", "🌼", "🌻"];
+            bg.innerHTML = Array.from({ length: 20 }, (_, i) =>
+                `<span class="float-item" style="left:${Math.random() * 100}vw;animation-duration:${11 + Math.random() * 8}s;animation-delay:${Math.random() * 6}s;font-size:${1.2 + Math.random() * 1.3}rem">${glyphs[i % glyphs.length]}</span>`
+            ).join("");
+        }
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function renderBoxes() {
+            const grid = document.getElementById("boxesGrid");
+            if (!grid) return;
+            grid.innerHTML = questionsData.map((q) => {
+                const isSolved = Boolean(solvedMap[q.id]);
+                return `
+                    <button type="button" onclick="openQuestionModal(${q.id})" class="gift-card ${isSolved ? "solved opacity-95" : "shadow-lg"} relative h-64 w-full rounded-3xl bg-gradient-to-br ${q.gradient} p-5 flex flex-col items-center justify-between text-white border-4 border-white/75 cursor-pointer overflow-hidden text-center">
+                        <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-5 ${q.ribbon}/35 pointer-events-none"></div>
+                        <div class="w-full flex justify-between items-center text-xs font-bold bg-white/25 backdrop-blur-md px-3.5 py-1.5 rounded-full relative z-10">
+                            <span>${q.badge}</span>
+                            <span>${isSolved ? "⭐" : '<i class="fa-solid fa-gift"></i>'}</span>
+                        </div>
+                        <div class="my-auto relative z-10">
+                            <div class="text-6xl mb-2 ${isSolved ? ""
